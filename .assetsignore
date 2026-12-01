@@ -1,0 +1,6 @@
+worker.js
+worker-api.js
+wrangler.jsonc
+.assetsignore
+Code.gs
+README.md
