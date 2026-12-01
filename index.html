@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diễn đàn đối thoại Quy chế dân chủ ở cơ sở</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9E1B1B">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#9E1B1B;--g:#C79A2B;--ink:#23201C;--bg:#FAF8F3;--ln:#E4DCCB}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--r);color:#fff;text-align:center;padding:22px 16px 20px;border-bottom:5px solid var(--g)}
+header img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 10px}
+h1{margin:0;font-size:1.2rem;line-height:1.4;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{text-align:center;font-size:1.05rem;margin:0 0 14px;color:var(--r)}
+h2:after{content:"";display:block;width:48px;height:3px;background:var(--g);margin:8px auto 0}
+.info p{margin:0 0 8px;text-align:center}
+details{border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;background:#fff}
+summary{cursor:pointer;text-align:center;font-weight:700;padding:11px 14px;color:var(--r)}
+details ul{margin:0;padding:0 18px 12px 34px}
+label.l,legend{display:block;text-align:center;font-weight:700;margin:16px 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:11px;border:1px solid #cfc6b3;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:130px}
+:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.opts label{display:flex;gap:8px;align-items:center;border:1px solid #cfc6b3;border-radius:8px;padding:9px 12px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--r);background:#fbeeee}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;background:var(--r);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--r);border:1px solid var(--r)}
+.c{text-align:center}.err{color:#b00020;text-align:center;margin:10px 0}.ok{color:#1b6e3a}
+footer{text-align:center;padding:10px 0 30px}
+footer a{color:#7a6f5c;font-size:.9rem;cursor:pointer;text-decoration:underline}
+.hide{display:none!important}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.92rem}.bar i{display:block;height:12px;background:var(--g);border-radius:3px}.bar b{min-width:24px}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:#fff;color:var(--r);border:1px solid var(--r)}.tabs button.on{background:var(--r);color:#fff}
+.item{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.item small{color:#6b6252}.tag{display:inline-block;background:#f3ead2;border-radius:20px;padding:1px 10px;font-size:.8rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:9}
+.ov .card{width:100%;max-width:560px;margin:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.kv{margin:0 0 6px;font-size:.93rem}.kv b{color:var(--r)}
+</style>
+</head>
+<body>
+<header>
+<img src="icon.png" alt="" onerror="this.remove()">
+<h1>DIỄN ĐÀN ĐỐI THOẠI VIỆC THỰC HIỆN QUY CHẾ DÂN CHỦ Ở CƠ SỞ</h1>
+</header>
+<main id="pub">
+<section class="card info">
+<p><b>Đơn vị tiếp nhận:</b> Ban Thường trực Ủy ban MTTQ Việt Nam phường Thanh Khê.</p>
+<p><b>Thời gian tổ chức:</b> Dự kiến ngày 10/12/2026.</p>
+<p><b>Địa điểm:</b> Hội trường A, trụ sở Đảng ủy – HĐND – UBND – UBMTTQ Việt Nam phường Thanh Khê, 503 Trần Cao Vân, Đà Nẵng.</p>
+<p><b>Đối tượng tham gia:</b> Nhân dân, đoàn viên, hội viên, người lao động, Ban Công tác Mặt trận các khu dân cư trên địa bàn phường.</p>
+</section>
+<section class="card"><h2>Nội dung diễn đàn</h2><div id="groups"></div></section>
+<section class="card">
+<h2>Gửi ý kiến tham gia</h2>
+<form id="f" novalidate>
+<label class="l" for="name">Họ và tên</label><input type="text" id="name" autocomplete="name">
+<label class="l" for="area">Khu dân cư</label><input type="text" id="area">
+<label class="l" for="phone">Số điện thoại</label><input type="tel" id="phone" autocomplete="tel">
+<fieldset><legend>Thành phần tham gia</legend><div class="opts" id="role"></div>
+<input type="text" id="roleOther" class="hide" placeholder="Ghi rõ thành phần khác" style="margin-top:8px"></fieldset>
+<fieldset><legend>Nội dung tham gia diễn đàn</legend><div class="opts" id="topics"></div></fieldset>
+<fieldset><legend>Hình thức ý kiến</legend><div class="opts" id="type"></div></fieldset>
+<label class="l" for="content">Nội dung ý kiến</label><textarea id="content" placeholder="Nhập nội dung ý kiến..."></textarea>
+<fieldset><legend>Đăng ký phát biểu trực tiếp tại diễn đàn</legend><div class="opts" id="speak"></div></fieldset>
+<div class="err" id="msg"></div>
+<div class="c"><button type="submit" id="send">Gửi ý kiến</button></div>
+</form>
+</section>
+<footer><a id="adm">Quản trị</a></footer>
+</main>
+
+<main id="admin" class="hide">
+<h2 style="margin-top:8px">APP QUẢN TRỊ</h2>
+<div class="tabs"><button data-t="st" class="on">Thống kê</button><button data-t="ls">Ý kiến</button><button data-t="ex">Xuất báo cáo</button><button id="out" class="sec">Thoát</button></div>
+<div id="t-st"></div><div id="t-ls" class="hide"></div><div id="t-ex" class="hide"></div>
+</main>
+
+<div class="ov hide" id="ovLogin"><div class="card" style="max-width:340px"><h2>Đăng nhập quản trị</h2>
+<input type="password" id="pw" placeholder="Mật khẩu" style="width:100%;padding:11px;border:1px solid #cfc6b3;border-radius:8px;font:inherit">
+<div class="err" id="lmsg"></div><div class="c"><button id="lgo">Đăng nhập</button> <button class="sec" id="lcl">Đóng</button></div></div></div>
+<div class="ov hide" id="ovEdit"><div class="card" id="edit"></div></div>
+
+<script>
+/* ===== CẤU HÌNH: dán URL Web app Apps Script (kết thúc bằng /exec) ===== */
+const API_URL='https://script.google.com/macros/s/AKfycbzSHhaLFHXVOwMp4F8EB1v2hpbWHdEUkNzaUEmfZKsAuH0j4faJYOXCJ2_Wp5_o_lqU/exec';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GR=[
+['Thực hiện Quy chế dân chủ ở cơ sở',['Quyền được biết, được bàn, được tham gia ý kiến, quyết định và giám sát của Nhân dân.','Công khai các chủ trương, chương trình, dự án, công trình dân sinh.','Công khai các khoản thu, chi, đóng góp tại khu dân cư.','Giải quyết thủ tục hành chính, tinh thần và trách nhiệm phục vụ Nhân dân.','Hoạt động giám sát của Mặt trận, Ban Thanh tra nhân dân, Ban Giám sát đầu tư của cộng đồng.']],
+['Công khai, minh bạch các chủ trương, chính sách',['Chính sách an sinh xã hội.','Bảo hiểm y tế, bảo hiểm xã hội.','Giáo dục, y tế, việc làm, đào tạo nghề.','Vay vốn ưu đãi, hỗ trợ người có hoàn cảnh khó khăn.','Công khai đối tượng thụ hưởng, tiêu chí, mức hỗ trợ và quy trình thực hiện chính sách.','Những khó khăn, vướng mắc trong tiếp cận thông tin và thụ hưởng chính sách.']],
+['Dân chủ và quyền lợi người lao động',['Thực hiện dân chủ, đối thoại tại doanh nghiệp.','Hợp đồng lao động, tiền lương.','Thời giờ làm việc, nghỉ ngơi.','Bảo hiểm và các chế độ của người lao động.','Vai trò của Công đoàn trong chăm lo, bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động.']],
+['Trao đổi, đối thoại và giải đáp kiến nghị',['Những vấn đề bất cập, khó khăn tại địa phương liên quan đến dân chủ, công khai, minh bạch.','Những nội dung cần lãnh đạo phường và cơ quan chuyên môn giải đáp.','Kiến nghị, đề xuất giải pháp.','Những vấn đề cần chuyển cơ quan cấp trên xem xét, giải quyết.']]];
+const ROLE=['Người dân','Ban Công tác Mặt trận khu dân cư','Đoàn viên, hội viên, người lao động','Thành phần khác'];
+const TYPE=['Phản ánh','Kiến nghị','Câu hỏi đối thoại','Đề xuất giải pháp'];
+const SPEAK=['Có đăng ký phát biểu','Chỉ gửi ý kiến bằng văn bản','Chưa xác định'];
+const STATUS=['Mới tiếp nhận','Đã phân loại','Đã tổng hợp (trùng lặp)','Đưa ra diễn đàn','Đã phân công','Đang giải quyết','Đã phản hồi nhân dân'];
+
+$('#groups').innerHTML=GR.map((g,i)=>`<details><summary>Nhóm ${i+1}. ${g[0]}</summary><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+const opts=(id,list,type)=>$('#'+id).innerHTML=list.map(x=>`<label><input type="${type}" name="${id}" value="${esc(x)}">${esc(x)}</label>`).join('');
+opts('role',ROLE,'radio');opts('topics',GR.map(g=>g[0]),'checkbox');opts('type',TYPE,'radio');opts('speak',SPEAK,'radio');
+$('#role').addEventListener('change',()=>$('#roleOther').classList.toggle('hide',val('role')!==ROLE[3]));
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';
+
+async function api(body){
+  if(API_URL.indexOf('DÁN')===0)throw new Error('Chưa cấu hình API_URL');
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'Lỗi không xác định');return j;
+}
+
+/* ===== Gửi ý kiến ===== */
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('#msg');m.className='err';m.textContent='';
+  const d={name:$('#name').value.trim(),area:$('#area').value.trim(),phone:$('#phone').value.trim(),role:val('role'),topics:$$('input[name=topics]:checked').map(x=>x.value),type:val('type'),content:$('#content').value.trim(),speak:val('speak')};
+  if(d.role===ROLE[3]&&$('#roleOther').value.trim())d.role+=': '+$('#roleOther').value.trim();
+  const miss=!d.name?'Vui lòng nhập họ và tên.':!d.area?'Vui lòng nhập khu dân cư.':!/^[0-9 .+-]{9,15}$/.test(d.phone)?'Số điện thoại chưa đúng.':!d.role?'Vui lòng chọn thành phần tham gia.':!d.topics.length?'Vui lòng chọn ít nhất một nội dung tham gia.':!d.type?'Vui lòng chọn hình thức ý kiến.':!d.content?'Vui lòng nhập nội dung ý kiến.':!d.speak?'Vui lòng chọn đăng ký phát biểu.':'';
+  if(miss){m.textContent=miss;return}
+  const b=$('#send');b.disabled=true;b.textContent='Đang gửi...';
+  try{const j=await api({action:'submit',data:d});
+    $('#f').innerHTML=`<div class="c ok"><h2>Đã gửi ý kiến</h2><p>Mã tiếp nhận của bạn: <b>${esc(j.id)}</b></p><p>Cảm ơn bạn đã tham gia diễn đàn.</p><button type="button" onclick="location.reload()">Gửi ý kiến khác</button></div>`;
+  }catch(x){m.textContent='Chưa gửi được: '+x.message;b.disabled=false;b.textContent='Gửi ý kiến'}
+});
+
+/* ===== Quản trị ===== */
+let PW='',D=null;
+$('#adm').onclick=()=>{$('#ovLogin').classList.remove('hide');$('#pw').focus()};
+$('#lcl').onclick=()=>$('#ovLogin').classList.add('hide');
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgo').click()});
+$('#lgo').onclick=async()=>{PW=$('#pw').value;$('#lmsg').textContent='';
+  try{await load();$('#ovLogin').classList.add('hide');$('#pub').classList.add('hide');$('#admin').classList.remove('hide');$('#pw').value=''}
+  catch(x){$('#lmsg').textContent=x.message}};
+$('#out').onclick=()=>{PW='';D=null;$('#admin').classList.add('hide');$('#pub').classList.remove('hide')};
+$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));['st','ls','ex'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t))});
+async function load(){D=await api({action:'list',pw:PW});stats();list();exp()}
+const cnt=(arr)=>{const m={};arr.forEach(k=>{k=(k||'(chưa ghi)').trim();m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const bars=e=>{const mx=Math.max(1,...e.map(x=>x[1]));return e.map(([k,n])=>`<div class="bar"><b>${n}</b><i style="width:${n/mx*50}%"></i><span>${esc(k)}</span></div>`).join('')||'<p class="c">Chưa có dữ liệu</p>'};
+function stats(){const R=D.rows;
+  $('#t-st').innerHTML=`<div class="card"><h2>Tổng số ý kiến: ${R.length}</h2><p class="c">Đăng ký phát biểu trực tiếp: <b>${R.filter(r=>r.speak===SPEAK[0]).length}</b> · Đưa ra diễn đàn: <b>${R.filter(r=>r.forum==='Có').length}</b></p></div>
+  <div class="card"><h2>Theo khu dân cư</h2>${bars(cnt(R.map(r=>r.area.toLowerCase().replace(/\s+/g,' ')).map(k=>k.replace(/(^|\s)\S/g,c=>c.toUpperCase()))))}</div>
+  <div class="card"><h2>Theo nhóm nội dung</h2>${bars(cnt(R.map(r=>r.group)))}</div>
+  <div class="card"><h2>Theo trạng thái xử lý</h2>${bars(cnt(R.map(r=>r.status)))}</div>
+  <div class="card"><h2>Theo hình thức ý kiến</h2>${bars(cnt(R.map(r=>r.type)))}</div>`}
+function list(){const R=D.rows,areas=[...new Set(R.map(r=>r.area.trim()))].sort();
+  $('#t-ls').innerHTML=`<div class="row"><input type="text" id="q" placeholder="Tìm theo tên, nội dung..."><select id="fa"><option value="">Tất cả khu dân cư</option>${areas.map(a=>`<option>${esc(a)}</option>`).join('')}</select><select id="fg"><option value="">Tất cả nhóm</option>${GR.map(g=>`<option>${g[0]}</option>`).join('')}</select><select id="fs"><option value="">Tất cả trạng thái</option>${STATUS.map(s=>`<option>${s}</option>`).join('')}</select></div><p class="c"><button class="sec" id="rl">Tải lại dữ liệu</button></p><div id="ll"></div>`;
+  const draw=()=>{const q=$('#q').value.toLowerCase(),a=$('#fa').value,g=$('#fg').value,s=$('#fs').value;
+    const L=R.filter(r=>(!a||r.area.trim()===a)&&(!g||r.group===g)&&(!s||r.status===s)&&(!q||(r.name+r.content+r.id).toLowerCase().includes(q))).reverse();
+    $('#ll').innerHTML=L.map(r=>`<div class="item" data-id="${esc(r.id)}"><b>${esc(r.id)}</b> · ${esc(r.name)} <small>(${esc(r.area)})</small> <span class="tag">${esc(r.status)}</span><br><small>${esc(r.type)} · ${esc(r.group)}</small><div>${esc(r.content.slice(0,120))}${r.content.length>120?'…':''}</div></div>`).join('')||'<p class="c">Không có ý kiến phù hợp</p>';
+    $$('#ll .item').forEach(el=>el.onclick=()=>editor(el.dataset.id))};
+  ['q','fa','fg','fs'].forEach(i=>$('#'+i).addEventListener('input',draw));
+  $('#rl').onclick=()=>load().catch(x=>alert(x.message));draw()}
+const sel=(id,l,v)=>`<select id="${id}">${l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function editor(id){const r=D.rows.find(x=>x.id===id);if(!r)return;
+  const gl=GR.map(g=>g[0]);if(r.group&&!gl.includes(r.group))gl.push(r.group);
+  $('#edit').innerHTML=`<h2>${esc(r.id)} · ${esc(r.name)}</h2>
+  ${['time','area','phone','role','topics','type','speak'].map(k=>`<p class="kv"><b>${esc(D.head[D.keys.indexOf(k)])}:</b> ${esc(r[k])}</p>`).join('')}
+  <p class="kv"><b>Nội dung ý kiến:</b><br>${esc(r.content).replace(/\n/g,'<br>')}</p><hr>
+  <label class="l">Nhóm phân loại</label>${sel('eg',gl,r.group)}
+  <label class="l">Trạng thái</label>${sel('es',STATUS,r.status)}
+  <label class="l">Trùng với mã (nếu có)</label><input type="text" id="ed" value="${esc(r.dup)}">
+  <label class="l">Đưa ra diễn đàn</label>${sel('ef',['Không','Có'],r.forum)}
+  <label class="l">Cơ quan phụ trách trả lời</label><input type="text" id="ea" value="${esc(r.agency)}">
+  <label class="l">Tiến độ giải quyết</label><textarea id="ep" style="min-height:70px">${esc(r.progress)}</textarea>
+  <label class="l">Kết quả phản hồi đến Nhân dân</label><textarea id="er" style="min-height:70px">${esc(r.reply)}</textarea>
+  <div class="err" id="em"></div><div class="c"><button id="sv">Lưu</button> <button class="sec" id="cl">Đóng</button></div>`;
+  $('#ovEdit').classList.remove('hide');$('#cl').onclick=()=>$('#ovEdit').classList.add('hide');
+  $('#sv').onclick=async()=>{const d={group:$('#eg').value,status:$('#es').value,dup:$('#ed').value,forum:$('#ef').value,agency:$('#ea').value,progress:$('#ep').value,reply:$('#er').value};
+    try{$('#sv').disabled=true;await api({action:'update',pw:PW,id,data:d});Object.assign(r,d);$('#ovEdit').classList.add('hide');stats();list()}
+    catch(x){$('#em').textContent=x.message;$('#sv').disabled=false}}}
+
+/* ===== Xuất báo cáo ===== */
+function exp(){$('#t-ex').innerHTML=`<div class="card c"><h2>Xuất dữ liệu phục vụ hội nghị</h2><p><button id="x1">Excel – toàn bộ ý kiến</button></p><p><button id="x2">Word – tổng hợp theo nhóm</button></p><p><button id="x3">Word – câu hỏi đưa ra diễn đàn</button></p><p><a href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">Mở Google Sheet</a></p></div>`;
+  $('#x1').onclick=()=>{const t=`<table border="1"><tr>${D.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${D.rows.map(r=>`<tr>${D.keys.map(k=>`<td style="mso-number-format:'\\@'">${esc(r[k])}</td>`).join('')}</tr>`).join('')}</table>`;
+    dl('y-kien-dien-dan.xls','application/vnd.ms-excel','<html><meta charset="utf-8"><body>'+t+'</body></html>')};
+  const word=(name,rows,title)=>{let h=`<h2 style="text-align:center">${title}</h2><p style="text-align:center">Tổng số: ${rows.length} ý kiến · Xuất ngày ${new Date().toLocaleDateString('vi-VN')}</p>`;
+    cnt(rows.map(r=>r.group)).forEach(([g])=>{const L=rows.filter(r=>(r.group||'(chưa ghi)')===g);h+=`<h3>${esc(g)} (${L.length})</h3><ol>${L.map(r=>`<li><b>${esc(r.type)}</b> – ${esc(r.name)}, ${esc(r.area)} (${esc(r.id)}): ${esc(r.content)}${r.agency?`<br><i>Cơ quan trả lời: ${esc(r.agency)}</i>`:''}${r.reply?`<br><i>Phản hồi: ${esc(r.reply)}</i>`:''}</li>`).join('')}</ol>`});
+    dl(name,'application/msword','<html><meta charset="utf-8"><body style="font-family:Times New Roman;font-size:13pt">'+h+'</body></html>')};
+  $('#x2').onclick=()=>word('tong-hop-y-kien.doc',D.rows,'TỔNG HỢP Ý KIẾN DIỄN ĐÀN ĐỐI THOẠI');
+  $('#x3').onclick=()=>word('cau-hoi-dien-dan.doc',D.rows.filter(r=>r.forum==='Có'),'CÂU HỎI ĐƯA RA DIỄN ĐÀN')}
+function dl(n,m,h){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:m+';charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+</script>
+</body>
+</html>
